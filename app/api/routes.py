@@ -1,8 +1,7 @@
-from fastapi import APIRouter, Depends, status, Response, Query, Form, HTTPException, Body
+from fastapi import APIRouter, Depends, status, Query, Form, HTTPException, Body
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from app.db import get_session
-from app.containers import Container
 from app.models.models import Payload, BodyRecord
 from app.schemas.schemas import FileProcessResponse, FileProcessErrorResponse, BodyError, PaginatedBooksResponse, BookModel
 from app.db import Base, engine
@@ -157,8 +156,7 @@ def create_record_interface_001(
 def list_books_interface_001_get(
     skip: int = Query(0, ge=0, description="Number of records to skip"),
     limit: int = Query(10, ge=1, le=100, description="Maximum number of records to return"),
-    db: Session = Depends(get_session),
-    user: dict = Depends(get_current_user)
+    db: Session = Depends(get_session)
 ):
     # Query books from DB (adjust table/fields as needed)
     total = db.query(BodyRecord).count()
